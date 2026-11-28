@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9f8ed">
+<meta name="description" content="Un pequeño regalo hecho con cariño para celebrar 11 meses juntos.">
+<title>11 meses contigo 💚</title>
+<style>
+:root{--bg:#e9f8ed;--mint:#d4f0dc;--green:#6caa7b;--deep:#34734b;--text:#355541;--white:#fff}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Georgia,'Times New Roman',serif;
+  background:linear-gradient(180deg,#e6f7eb,#f7fff9);
+  color:var(--text);overflow-x:hidden;
+}
+main{max-width:760px;margin:auto;padding:28px 18px 70px;text-align:center}
+.hero{
+  min-height:90vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;position:relative;
+  transition:min-height .4s ease;
+}
+.leaf{font-size:32px;animation:float 4s ease-in-out infinite}
+.small{
+  font-family:Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;
+  color:#639c70;font-size:12px;
+}
+h1{
+  font-size:clamp(36px,8vw,62px);font-weight:normal;
+  color:#34734b;margin:16px 0;
+}
+p{line-height:1.85;font-size:18px}
+.subtitle{font-style:italic;color:#6d9277}
+.btn{
+  border:0;background:#75ad83;color:white;padding:14px 26px;
+  border-radius:30px;font-size:15px;cursor:pointer;
+  box-shadow:0 8px 22px #85b99544;transition:.2s;
+  font-family:inherit;
+}
+.btn:hover{transform:translateY(-2px);background:#579768}
+.btn:focus-visible{outline:3px solid #34734b;outline-offset:3px}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.card{
+  background:#ffffffb8;border:1px solid #c9e8d2;border-radius:22px;
+  padding:24px;margin:24px 0;box-shadow:0 10px 35px #7fb38d14;
+}
+.hidden{display:none}
+.letter{
+  font-family:'Caveat',cursive;
+  font-size:22px;line-height:1.55;text-align:left;
+  white-space:pre-line;color:#2f5a3d;
+}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reason{
+  padding:16px;border-radius:15px;background:#edf9f0;
+  border:1px solid #d6efdd;transition:transform .2s, box-shadow .2s;
+}
+.reason:hover{transform:translateY(-2px);box-shadow:0 6px 18px #7fb38d22}
+.reason span{display:block;font-size:24px;margin-bottom:8px}
+.end{font-size:30px;color:#34734b;font-style:italic}
+.heart{
+  position:fixed;bottom:-25px;pointer-events:none;
+  animation:rise 5s linear forwards;font-size:20px;z-index:5;
+}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes float{50%{transform:translateY(-9px)}}
+
+/* 🌷 Tulipán */
+.tulip-wrap{display:flex;justify-content:center;margin-top:28px}
+.tulip{
+  width:110px;height:auto;
+  transform-origin:bottom center;
+  animation:grow 1.4s ease-out both, sway 4s ease-in-out 1.4s infinite;
+}
+@keyframes grow{
+  0%{transform:scale(.2) translateY(20px);opacity:0}
+  100%{transform:scale(1) translateY(0);opacity:1}
+}
+@keyframes sway{
+  0%,100%{transform:rotate(-2deg)}
+  50%{transform:rotate(2deg)}
+}
+
+/* ✍️ Firma animada */
+.signature{
+  font-family:'Caveat',cursive;
+  font-size:38px;color:#2f5a3d;
+  margin:14px 0 0;display:inline-block;
+  position:relative;letter-spacing:.5px;
+}
+.signature::after{
+  content:"";position:absolute;left:0;bottom:-4px;
+  height:2px;width:100%;background:#75ad83;
+  transform:scaleX(0);transform-origin:left;
+  animation:underline 1.2s ease-out 2.2s forwards;
+}
+@keyframes underline{to{transform:scaleX(1)}}
+.signature .ch{
+  display:inline-block;opacity:0;
+  animation:inkIn .45s ease-out forwards;
+}
+@keyframes inkIn{
+  0%{opacity:0;transform:translateY(6px) rotate(-4deg)}
+  100%{opacity:1;transform:translateY(0) rotate(0)}
+}
+/* Énfasis en el nombre */
+.signature .ch:nth-child(n+12){color:#579768;font-weight:600}
+
+@media(max-width:480px){
+  .reasons{grid-template-columns:1fr}
+  .card{padding:20px 17px}
+  p{font-size:17px}
+  .letter{font-size:20px}
+  .signature{font-size:32px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .btn:hover,.reason:hover{transform:none}
+  .tulip{transform:none;opacity:1}
+  .signature::after{transform:scaleX(1)}
+  .signature .ch{opacity:1;transform:none}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+  <section class="hero" id="hero">
+    <div class="leaf" aria-hidden="true">🌿 💚 🌿</div>
+    <div class="small">hecho con cariño, solo para ti</div>
+    <h1>Para mi<br>corazón 💚</h1>
+    <p class="subtitle">11 meses de una historia que quiero seguir escribiendo contigo</p>
+    <button class="btn" id="openBtn" onclick="openGift()" aria-label="Abrir mi regalito">Abrir mi regalito 💌</button>
+    <p style="font-size:13px;color:#82a88b;margin-top:38px">desliza después de abrirlo</p>
+  </section>
+
+  <div id="gift" class="hidden" aria-live="polite">
+    <div class="card">
+      <h2>felices 11 meses, mi corazón 💚</h2>
+      <p>Hoy celebro estos once meses de tenerte en mi vida, de compartir momentos, sonrisas, conversaciones y ese cariño que se ha vuelto tan importante para mí. Gracias por ser parte de mis días y por hacerlos más bonitos.</p>
+    </div>
+
+    <div class="card">
+      <h2>💌 una carta para ti</h2>
+      <p class="letter">Mi corazón, a veces no encuentro las palabras exactas para decirte cuánto significas para mí. Me hace feliz tenerte en mi vida, compartir mis días contigo y seguir guardando recuerdos que son nuestros.
+
+Estos 11 meses son una parte muy bonita de nuestra historia. No espero que todo sea perfecto, solo quiero que sigamos aprendiendo, cuidándonos, escuchándonos y eligiéndonos con cariño.
+
+Si pudiera pedir algo para nosotros, sería que nunca nos falten las ganas de hablar, de reír, de abrazar nuestros días buenos y de apoyarnos cuando las cosas se pongan difíciles. Gracias por tu cariño, por tu tiempo y por ser tú, mi corazón. Te quiero muchísimo y deseo que sigamos sumando momentos, risas y recuerdos bonitos.
+
+Felices 11 meses, corazón. 💚</p>
+    </div>
+
+    <div class="card">
+      <h2>11 razones por las que adoro a mi corazón</h2>
+      <div class="reasons">
+        <div class="reason"><span aria-hidden="true">🌷</span>Tu forma de ser</div>
+        <div class="reason"><span aria-hidden="true">💚</span>La alegría que me das</div>
+        <div class="reason"><span aria-hidden="true">✨</span>Tu manera de hacer especial lo simple</div>
+        <div class="reason"><span aria-hidden="true">😊</span>Tu sonrisa</div>
+        <div class="reason"><span aria-hidden="true">🌙</span>Las pláticas contigo</div>
+        <div class="reason"><span aria-hidden="true">🫶</span>El cariño que compartimos</div>
+        <div class="reason"><span aria-hidden="true">🍀</span>Los recuerdos que creamos</div>
+        <div class="reason"><span aria-hidden="true">💌</span>La confianza que construimos</div>
+        <div class="reason"><span aria-hidden="true">🌿</span>Cómo haces más bonitos mis días</div>
+        <div class="reason"><span aria-hidden="true">🥰</span>Los pequeños detalles</div>
+        <div class="reason"><span aria-hidden="true">💞</span>Que seas tú, simplemente tú</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="end">y esto es solo un capítulo<br>de todo lo que quiero vivir contigo 💚</p>
+      <p>felices 11 meses, corazón 💚</p>
+      <button class="btn" id="finalBtn" onclick="finalSurprise()" aria-label="Ver un último detalle">Un último detalle ✨</button>
+
+      <div id="surprise" class="hidden">
+        <p class="letter" style="text-align:center;margin-top:22px">
+          Si llegaste hasta aquí, es porque querías un último detalle… y aquí está: gracias por existir, por elegirme y por dejarme quererte. 🌿💚
+        </p>
+
+        <!-- 🌷 Tulipán -->
+        <div class="tulip-wrap" aria-hidden="true">
+          <svg class="tulip" viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 190 C60 150, 60 120, 60 90"
+                  stroke="#4f8f63" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M60 150 C40 140, 30 120, 38 105 C50 110, 58 130, 60 150 Z" fill="#6caa7b"/>
+            <path d="M60 160 C80 150, 92 130, 84 112 C72 120, 63 140, 60 160 Z" fill="#579768"/>
+            <path d="M60 90 C42 80, 34 58, 44 40 C50 52, 56 60, 60 62 C64 60, 70 52, 76 40 C86 58, 78 80, 60 90 Z" fill="#e8748f"/>
+            <path d="M60 90 C50 78, 48 56, 54 42 C58 52, 60 60, 60 62 C60 60, 62 52, 66 42 C72 56, 70 78, 60 90 Z" fill="#f59bb0"/>
+            <path d="M52 88 Q60 96 68 88" stroke="#c85a78" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- ✍️ Firma animada -->
+        <div>
+          <span class="signature" id="signature" aria-label="Con amor, Jason"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+function openGift(){
+  const gift = document.getElementById('gift');
+  const btn  = document.getElementById('openBtn');
+  if(!gift.classList.contains('hidden')) return;
+
+  gift.classList.remove('hidden');
+  btn.disabled = true;
+  btn.textContent = 'Regalito abierto 💚';
+  btn.setAttribute('aria-label','Regalito ya abierto');
+  document.getElementById('hero').style.minHeight = '75vh';
+
+  setTimeout(()=>{
+    gift.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 60);
+
+  hearts();
+}
+
+function finalSurprise(){
+  const s = document.getElementById('surprise');
+  const btn = document.getElementById('finalBtn');
+  if(!s.classList.contains('hidden')) return;
+
+  s.classList.remove('hidden');
+  if(btn){ btn.disabled = true; btn.textContent = 'Detalle revelado 💚'; }
+  hearts();
+  typeSignature();
+}
+
+/* Firma animada letra por letra (se llama al revelar) */
+function typeSignature(){
+  const el = document.getElementById('signature');
+  if(!el || el.dataset.done) return;
+
+  const texto = 'Con amor, Jason 💚';
+  let i = 0;
+
+  function escribir(){
+    if(i <= texto.length){
+      el.innerHTML = texto
+        .slice(0, i)
+        .split('')
+        .map((c, idx) =>
+          c === ' '
+            ? ' '
+            : `<span class="ch" style="animation-delay:${idx * 0.045}s">${c}</span>`
+        )
+        .join('');
+      i++;
+      setTimeout(escribir, 85);
+    } else {
+      el.dataset.done = 'true';
+    }
+  }
+  escribir();
+}
+
+function hearts(){
+  const emojis = ['💚','🌿','🤍','✨'];
+  for(let i=0;i<18;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.setAttribute('aria-hidden','true');
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.animationDuration = (3 + Math.random()*3) + 's';
+    h.style.fontSize = (14 + Math.random()*22) + 'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 6500);
+  }
+}
+</script>
+</body>
+</html>
