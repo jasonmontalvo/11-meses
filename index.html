@@ -14,7 +14,30 @@ body{
   background:linear-gradient(180deg,#e6f7eb,#f7fff9);
   color:var(--text);overflow-x:hidden;
 }
-main{max-width:760px;margin:auto;padding:28px 18px 70px;text-align:center}
+
+/* ✨ FONDO ANIMADO ✨ */
+#bg-particles {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: -1; overflow: hidden;
+}
+.particle {
+  position: absolute; bottom: -50px;
+  background: #75ad83; border-radius: 50%; opacity: 0;
+  animation: floatUp linear infinite;
+}
+.particle.leaf-shape {
+  border-radius: 0 50% 0 50%;
+  background: #579768;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-110vh) rotate(360deg) scale(0.5); opacity: 0; }
+}
+
+main{max-width:760px;margin:auto;padding:28px 18px 70px;text-align:center;position:relative;z-index:1;}
 .hero{
   min-height:90vh;display:flex;flex-direction:column;
   justify-content:center;align-items:center;position:relative;
@@ -28,22 +51,43 @@ main{max-width:760px;margin:auto;padding:28px 18px 70px;text-align:center}
 h1{
   font-size:clamp(36px,8vw,62px);font-weight:normal;
   color:#34734b;margin:16px 0;
+  animation: fadeInDown 1.2s ease-out;
 }
 p{line-height:1.85;font-size:18px}
-.subtitle{font-style:italic;color:#6d9277}
+.subtitle{font-style:italic;color:#6d9277;animation: fadeInDown 1.5s ease-out;}
+
+/* Botones con destello */
 .btn{
   border:0;background:#75ad83;color:white;padding:14px 26px;
   border-radius:30px;font-size:15px;cursor:pointer;
-  box-shadow:0 8px 22px #85b99544;transition:.2s;
-  font-family:inherit;
+  box-shadow:0 8px 22px #85b99544;transition:.3s;
+  font-family:inherit;position:relative;overflow:hidden;
+  animation: pulseBtn 2s infinite;
 }
-.btn:hover{transform:translateY(-2px);background:#579768}
+.btn::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-20deg); transition: .5s;
+}
+.btn:hover::before { left: 150%; }
+.btn:hover{transform:translateY(-3px);background:#579768; box-shadow:0 12px 25px #85b99566; animation: none;}
 .btn:focus-visible{outline:3px solid #34734b;outline-offset:3px}
-.btn:disabled{opacity:.6;cursor:default;transform:none}
+.btn:disabled{opacity:.6;cursor:default;transform:none;animation: none;}
+
+/* Tarjetas animadas en cascada */
 .card{
   background:#ffffffb8;border:1px solid #c9e8d2;border-radius:22px;
   padding:24px;margin:24px 0;box-shadow:0 10px 35px #7fb38d14;
+  backdrop-filter: blur(10px);-webkit-backdrop-filter: blur(10px);
+  opacity: 0; transform: translateY(40px);
+  animation: slideUpCard 0.8s ease-out forwards;
 }
+/* Retraso para que aparezcan una por una */
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+.card:nth-child(4) { animation-delay: 0.8s; }
+
 .hidden{display:none}
 .letter{
   font-family:'Caveat',cursive;
@@ -53,17 +97,17 @@ p{line-height:1.85;font-size:18px}
 .reasons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .reason{
   padding:16px;border-radius:15px;background:#edf9f0;
-  border:1px solid #d6efdd;transition:transform .2s, box-shadow .2s;
+  border:1px solid #d6efdd;transition:transform .3s, box-shadow .3s;
 }
-.reason:hover{transform:translateY(-2px);box-shadow:0 6px 18px #7fb38d22}
+.reason:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 8px 20px #7fb38d33; background: #fff;}
 .reason span{display:block;font-size:24px;margin-bottom:8px}
 .end{font-size:30px;color:#34734b;font-style:italic}
+
+/* Corazones que suben */
 .heart{
   position:fixed;bottom:-25px;pointer-events:none;
   animation:rise 5s linear forwards;font-size:20px;z-index:5;
 }
-@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-@keyframes float{50%{transform:translateY(-9px)}}
 
 /* 🌷 Tulipán */
 .tulip-wrap{display:flex;justify-content:center;margin-top:28px}
@@ -77,8 +121,8 @@ p{line-height:1.85;font-size:18px}
   100%{transform:scale(1) translateY(0);opacity:1}
 }
 @keyframes sway{
-  0%,100%{transform:rotate(-2deg)}
-  50%{transform:rotate(2deg)}
+  0%,100%{transform:rotate(-3deg) scale(1.02)}
+  50%{transform:rotate(3deg) scale(0.98)}
 }
 
 /* ✍️ Firma animada */
@@ -94,17 +138,30 @@ p{line-height:1.85;font-size:18px}
   transform:scaleX(0);transform-origin:left;
   animation:underline 1.2s ease-out 2.2s forwards;
 }
-@keyframes underline{to{transform:scaleX(1)}}
 .signature .ch{
   display:inline-block;opacity:0;
   animation:inkIn .45s ease-out forwards;
 }
+.signature .ch:nth-child(n+12){color:#579768;font-weight:600}
+
+/* Keyframes extras */
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes underline{to{transform:scaleX(1)}}
 @keyframes inkIn{
   0%{opacity:0;transform:translateY(6px) rotate(-4deg)}
   100%{opacity:1;transform:translateY(0) rotate(0)}
 }
-/* Énfasis en el nombre */
-.signature .ch:nth-child(n+12){color:#579768;font-weight:600}
+@keyframes slideUpCard{to{opacity: 1; transform: translateY(0);}}
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+@keyframes pulseBtn {
+  0% { box-shadow: 0 0 0 0 rgba(117, 173, 131, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(117, 173, 131, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(117, 173, 131, 0); }
+}
 
 @media(max-width:480px){
   .reasons{grid-template-columns:1fr}
@@ -119,6 +176,8 @@ p{line-height:1.85;font-size:18px}
   .tulip{transform:none;opacity:1}
   .signature::after{transform:scaleX(1)}
   .signature .ch{opacity:1;transform:none}
+  .card{opacity:1;transform:none;}
+  #bg-particles {display: none;}
 }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,6 +185,10 @@ p{line-height:1.85;font-size:18px}
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+
+<!-- El fondo animado -->
+<div id="bg-particles"></div>
+
 <main>
   <section class="hero" id="hero">
     <div class="leaf" aria-hidden="true">🌿 💚 🌿</div>
@@ -203,6 +266,34 @@ Felices 11 meses, corazón. 💚</p>
 </main>
 
 <script>
+// --- Lógica del Fondo Animado ---
+function createParticles() {
+  const container = document.getElementById('bg-particles');
+  const numParticles = 25; // Cantidad de partículas en pantalla
+  
+  for (let i = 0; i < numParticles; i++) {
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+    // Alternar entre círculos y hojas
+    if (Math.random() > 0.5) particle.classList.add('leaf-shape');
+    
+    const size = Math.random() * 12 + 6; // Tamaño aleatorio entre 6px y 18px
+    const left = Math.random() * 100; // Posición X
+    const delay = Math.random() * 10; // Retraso inicial
+    const duration = Math.random() * 15 + 10; // Duración entre 10s y 25s
+    
+    particle.style.width = `${size}px`;
+    particle.style.height = `${size}px`;
+    particle.style.left = `${left}vw`;
+    particle.style.animationDelay = `${delay}s`;
+    particle.style.animationDuration = `${duration}s`;
+    
+    container.appendChild(particle);
+  }
+}
+createParticles();
+
+// --- Lógica de los botones ---
 function openGift(){
   const gift = document.getElementById('gift');
   const btn  = document.getElementById('openBtn');
@@ -228,11 +319,12 @@ function finalSurprise(){
 
   s.classList.remove('hidden');
   if(btn){ btn.disabled = true; btn.textContent = 'Detalle revelado 💚'; }
-  hearts();
+  
+  // Subimos corazones extra
+  hearts(30); 
   typeSignature();
 }
 
-/* Firma animada letra por letra (se llama al revelar) */
 function typeSignature(){
   const el = document.getElementById('signature');
   if(!el || el.dataset.done) return;
@@ -260,9 +352,9 @@ function typeSignature(){
   escribir();
 }
 
-function hearts(){
+function hearts(cantidad = 18){
   const emojis = ['💚','🌿','🤍','✨'];
-  for(let i=0;i<18;i++){
+  for(let i=0;i<cantidad;i++){
     const h = document.createElement('div');
     h.className = 'heart';
     h.setAttribute('aria-hidden','true');
