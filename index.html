@@ -15,7 +15,7 @@ body{
   color:var(--text);overflow-x:hidden;
 }
 
-/* ✨ FONDO ANIMADO ✨ */
+/* ✨ FONDO ANIMADO (Mikus + Hojas) ✨ */
 #bg-particles {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
@@ -23,12 +23,20 @@ body{
 }
 .particle {
   position: absolute; bottom: -50px;
-  background: #75ad83; border-radius: 50%; opacity: 0;
+  opacity: 0;
   animation: floatUp linear infinite;
 }
+/* Hojas verdes */
 .particle.leaf-shape {
+  background: #75ad83;
   border-radius: 0 50% 0 50%;
-  background: #579768;
+}
+/* Mini Mikus */
+.particle.miku {
+  width: 40px; height: 40px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 15 C25 15 15 35 15 50 C15 70 25 85 50 85 C75 85 85 70 85 50 C85 35 75 15 50 15 Z" fill="%2336c3c9"/><circle cx="35" cy="50" r="5" fill="%23111"/><circle cx="65" cy="50" r="5" fill="%23111"/><path d="M45 65 Q50 70 55 65" stroke="%23c44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M15 25 L5 10 L25 15 Z" fill="%23c44"/><path d="M85 25 L95 10 L75 15 Z" fill="%23c44"/><path d="M35 20 Q50 5 65 20" stroke="%2336c3c9" stroke-width="6" fill="none" stroke-linecap="round"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 @keyframes floatUp {
   0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
@@ -82,7 +90,6 @@ p{line-height:1.85;font-size:18px}
   opacity: 0; transform: translateY(40px);
   animation: slideUpCard 0.8s ease-out forwards;
 }
-/* Retraso para que aparezcan una por una */
 .card:nth-child(1) { animation-delay: 0.2s; }
 .card:nth-child(2) { animation-delay: 0.4s; }
 .card:nth-child(3) { animation-delay: 0.6s; }
@@ -266,24 +273,33 @@ Felices 11 meses, corazón. 💚</p>
 </main>
 
 <script>
-// --- Lógica del Fondo Animado ---
+// --- Lógica del Fondo Animado (Mikus y Hojas) ---
 function createParticles() {
   const container = document.getElementById('bg-particles');
-  const numParticles = 25; // Cantidad de partículas en pantalla
+  const numParticles = 30; // Cantidad de cosas flotando
   
   for (let i = 0; i < numParticles; i++) {
     const particle = document.createElement('div');
     particle.classList.add('particle');
-    // Alternar entre círculos y hojas
-    if (Math.random() > 0.5) particle.classList.add('leaf-shape');
     
-    const size = Math.random() * 12 + 6; // Tamaño aleatorio entre 6px y 18px
-    const left = Math.random() * 100; // Posición X
-    const delay = Math.random() * 10; // Retraso inicial
-    const duration = Math.random() * 15 + 10; // Duración entre 10s y 25s
+    // 50% de probabilidad de que sea Miku, 50% de que sea hoja
+    if (Math.random() > 0.5) {
+      particle.classList.add('miku');
+      // Tamaño de las Mikus
+      const sizeMiku = Math.random() * 30 + 30; // Entre 30px y 60px
+      particle.style.width = `${sizeMiku}px`;
+      particle.style.height = `${sizeMiku}px`;
+    } else {
+      particle.classList.add('leaf-shape');
+      const sizeLeaf = Math.random() * 12 + 8; // Entre 8px y 20px
+      particle.style.width = `${sizeLeaf}px`;
+      particle.style.height = `${sizeLeaf}px`;
+    }
     
-    particle.style.width = `${size}px`;
-    particle.style.height = `${size}px`;
+    const left = Math.random() * 100; // Posición horizontal
+    const delay = Math.random() * 15; // Retraso para que no salgan todas juntas
+    const duration = Math.random() * 20 + 15; // Velocidad de subida (15s a 35s)
+    
     particle.style.left = `${left}vw`;
     particle.style.animationDelay = `${delay}s`;
     particle.style.animationDuration = `${duration}s`;
@@ -320,7 +336,6 @@ function finalSurprise(){
   s.classList.remove('hidden');
   if(btn){ btn.disabled = true; btn.textContent = 'Detalle revelado 💚'; }
   
-  // Subimos corazones extra
   hearts(30); 
   typeSignature();
 }
@@ -368,4 +383,4 @@ function hearts(cantidad = 18){
 }
 </script>
 </body>
-</html>
+  </html>
